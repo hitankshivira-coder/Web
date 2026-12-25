@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vira Career Consultancy — Hitankshi Vira</title>
+  <style>
+    :root {
+      --bg: #faf8ff;
+      --surface: #ffffff;
+      --surface-soft: #f5f3ff;
+      --surface-pill: #ede9fe;
+      --ink: #241b35;
+      --muted: #5d5273;
+      --border: #ddd6fe;
+      --primary: #6d59a8;
+      --primary-dark: #54428a;
+      --primary-ink: #ffffff;
+      --accent: #9b7ede;
+      --accent-soft: #f3efff;
+      --success: #2f7a62;
+      --success-soft: #e8f6f1;
+      --warn: #8a5a18;
+      --warn-soft: #fef6e7;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(76, 54, 128, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Nav */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-name { font-weight: 800; font-size: 17px; color: var(--primary-dark); letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    nav.desktop-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    nav.desktop-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    nav.desktop-nav a:hover { background: var(--surface-pill); color: var(--primary-dark); }
+
+    .menu-btn {
+      display: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      padding: 10px 18px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 24px 18px 72px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #54428a 0%, #6d59a8 58%, #8d78c9 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.16; }
+    .hero p { margin: 0 0 20px; max-width: 66ch; color: rgba(255, 255, 255, 0.94); font-size: 15.5px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: var(--primary-ink); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-light { background: #ffffff; color: var(--primary-dark); }
+    .btn-light:hover { background: var(--surface-soft); }
+    .btn-outline-light { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.45); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.24); }
+    .btn-ghost { background: var(--surface-soft); color: var(--primary-dark); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface-pill); }
+    .btn-sm { padding: 7px 13px; font-size: 13px; }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    h2 { margin: 0 0 8px; font-size: 24px; color: var(--ink); }
+    .muted { color: var(--muted); font-size: 14.5px; }
+
+    /* Grid layouts */
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 14px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+    .service-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .service-card h3 { margin: 0; font-size: 16.5px; color: var(--primary-dark); }
+    .price-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--surface-pill);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .field textarea { min-height: 92px; resize: vertical; }
+
+    /* Progress bar */
+    .progress-box { margin: 16px 0 18px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+    .progress-track { height: 10px; border-radius: 999px; background: var(--surface-pill); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s ease; }
+
+    /* Questions */
+    .q-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .q-card.missing { border-color: #b45309; box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.14); }
+    .q-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 14.5px; font-weight: 600; }
+    .q-code {
+      background: var(--surface-pill);
+      color: var(--primary-dark);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .scale-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .scale-opt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .scale-opt input { display: none; }
+    .scale-opt.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Consent */
+    .consent-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .checkbox-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; cursor: pointer; }
+    .checkbox-row input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
+
+    /* Notices */
+    .notice { border-radius: 12px; padding: 13px 16px; margin-top: 14px; font-size: 14px; }
+    .notice-ok { background: var(--success-soft); border: 1px solid #a7dac7; color: #164e3c; }
+    .notice-warn { background: var(--warn-soft); border: 1px solid #f0d095; color: var(--warn); }
+    .hidden { display: none !important; }
+
+    /* Report */
+    .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin: 14px 0; }
+    .score-tile { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
+    .score-tile .num { font-size: 22px; font-weight: 800; color: var(--primary-dark); }
+    .career-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
+    .career-item { background: var(--surface-soft); border-left: 4px solid var(--primary); border-radius: 12px; padding: 14px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 27, 53, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    footer.site-footer {
+      text-align: center;
+      padding: 26px 18px 40px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer.site-footer a { color: var(--primary-dark); font-weight: 600; }
+
+    @media (max-width: 780px) {
+      nav.desktop-nav { display: none; }
+      .menu-btn { display: inline-flex; }
+      .hero { padding: 26px 20px; }
+      section.card { padding: 20px; }
+      .scale-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+      .scale-opt { padding: 8px 2px; font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#home">
+        <span class="brand-name">Vira Career Consultancy</span>
+        <span class="brand-sub">Guidance by Hitankshi Vira</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#services">Services</a>
+        <a href="#career-test">Career Test</a>
+        <a href="#book-counselling">Book Counselling</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#services">Services</a>
+      <a href="#career-test">Career Test</a>
+      <a href="#book-counselling">Book Counselling</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. HOME -->
+    <section id="home" class="hero">
+      <div class="hero-badge">VIRA CAREER CONSULTANCY • CLARITY WITHOUT PRESSURE</div>
+      <h1>Find a Career That Fits Who You Are — Not Just What Looks Good on Paper</h1>
+      <p>
+        Practical, calm career guidance for school students, college graduates, and working professionals.
+        Start with our free 30-question personality and RIASEC career test, or book a weekend one-to-one session.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#career-test">Take the Free Vira Career Test</a>
+        <a class="btn btn-outline-light" href="#book-counselling">Book Counselling</a>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section id="about" class="card">
+      <div class="section-eyebrow">About Me</div>
+      <h2>I am Hitankshi Vira, a career counsellor.</h2>
+      <p class="muted">
+        I bring corporate experience across risk, finance, and consulting—including Senior Risk Manager at Barclays,
+        ex-KPMG, ex-RBL, and ex-Capgemini—alongside academic foundations in B-Tech, MBA (Finance &amp; Business Analysis),
+        LLB*, and Certified International Career Counselor training.
+      </p>
+      <div class="two-col">
+        <div class="service-card">
+          <h3>Who I Help</h3>
+          <p class="muted" style="margin:0;">
+            Students choosing streams or degrees, final-year graduates navigating placements, and working professionals
+            planning a role switch or leadership move.
+          </p>
+        </div>
+        <div class="service-card">
+          <h3>My Approach</h3>
+          <p class="muted" style="margin:0;">
+            Honest, structured, and jargon-free. We combine personality traits, real-life work tolerances, and practical
+            Indian pathways so you can decide with confidence.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES -->
+    <section id="services" class="card">
+      <div class="section-eyebrow">Services</div>
+      <h2>Focused Support for Every Stage</h2>
+      <p class="muted">Transparent options whether you are starting with self-discovery or preparing for an immediate milestone.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="price-tag">Free</span>
+          <h3>Personality &amp; Career Interest Test</h3>
+          <p class="muted" style="margin:0;">30-question RIASEC and personality assessment with instant report emailed to you and Hitankshi Vira.</p>
+        </div>
+        <div class="service-card">
+          <span class="price-tag">₹1,500 / session</span>
+          <h3>Resume Building</h3>
+          <p class="muted" style="margin:0;">ATS-friendly structure, crisp impact bullets, and role-tailored positioning for internships or experienced hires.</p>
+        </div>
+        <div class="service-card">
+          <span class="price-tag">₹2,000 / session</span>
+          <h3>Interview Preparation</h3>
+          <p class="muted" style="margin:0;">Mock interviews, structured answers, case/behavioural drills, and actionable feedback.</p>
+        </div>
+        <div class="service-card">
+          <span class="price-tag">₹2,500 / 60 mins</span>
+          <h3>One-to-One Career Counselling</h3>
+          <p class="muted" style="margin:0;">Deep-dive roadmap covering stream/degree choices, pivots, backup plans, and 30-day next steps.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VIRA CAREER TEST -->
+    <section id="career-test" class="card">
+      <div class="section-eyebrow">Vira Career Test</div>
+      <h2>30-Question Personality &amp; RIASEC Career Test</h2>
+      <p class="muted">
+        Fill in your details below, then answer one section at a time (1 = Strongly Disagree to 5 = Strongly Agree).
+        At the end, your report is displayed on screen and emailed to you and <strong>Hitankshi.vira@gmail.com</strong>.
+      </p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="test-name">Full Name *</label>
+          <input id="test-name" type="text" required placeholder="e.g., Riya Mehta" />
+        </div>
+        <div class="field">
+          <label for="test-email">Email Address *</label>
+          <input id="test-email" type="email" required placeholder="riya@example.com" />
+        </div>
+        <div class="field">
+          <label for="test-phone">Phone Number *</label>
+          <input id="test-phone" type="tel" required placeholder="+91 98XXXXXXXX" />
+        </div>
+        <div class="field">
+          <label for="test-age">Age *</label>
+          <input id="test-age" type="number" min="10" max="80" required placeholder="e.g., 17 or 24" />
+        </div>
+        <div class="field">
+          <label for="test-education">Current Education / Role *</label>
+          <input id="test-education" type="text" required placeholder="e.g., Class 12, B.Com, Analyst" />
+        </div>
+      </div>
+
+      <div id="guardian-consent-box" class="consent-box hidden">
+        <strong>Parent / Guardian Consent Required (Under 18)</strong>
+        <p class="muted" style="margin:4px 0 10px;">Since the test taker is under 18, a parent or guardian must provide consent before submitting.</p>
+        <div class="form-grid" style="margin-top:0;">
+          <div class="field">
+            <label for="guardian-name">Parent / Guardian Name *</label>
+            <input id="guardian-name" type="text" placeholder="Parent or guardian full name" />
+          </div>
+          <div class="field">
+            <label for="guardian-email">Parent / Guardian Email (Optional)</label>
+            <input id="guardian-email" type="email" placeholder="parent@example.com" />
+          </div>
+        </div>
+        <label class="checkbox-row">
+          <input id="guardian-agree" type="checkbox" />
+          <span>I confirm I am the parent or legal guardian and consent to this career test and emailed report.</span>
+        </label>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-meta">
+          <span id="section-label">Section 1 of 6</span>
+          <span id="test-progress-text">0 / 30 answered</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="test-progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="test-questions-wrap"></div>
+
+      <div class="consent-box">
+        <strong>Privacy Notice</strong>
+        <p class="muted" style="margin:4px 0 0;">
+          Your answers and generated report are used only for career guidance and will be emailed to
+          <strong>Hitankshi.vira@gmail.com</strong> and to the email address you enter above.
+          <button type="button" class="btn btn-ghost btn-sm" id="openPrivacyBtn" style="margin-left:6px;">Read Privacy Notice</button>
+        </p>
+        <label class="checkbox-row">
+          <input id="test-consent" type="checkbox" />
+          <span>I consent to my test answers and report being emailed to Hitankshi Vira (Hitankshi.vira@gmail.com) and to my email address.</span>
+        </label>
+      </div>
+
+      <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <button type="button" class="btn btn-ghost" id="prevSectionBtn">← Previous Section</button>
+        <button type="button" class="btn btn-primary" id="nextSectionBtn">Next Section →</button>
+        <button type="button" class="btn btn-primary hidden" id="submitTestBtn">Submit &amp; View Report</button>
+      </div>
+
+      <div id="test-status" class="notice hidden"></div>
+      <div id="test-report" class="hidden" style="margin-top:22px;"></div>
+    </section>
+
+    <!-- 5. BOOK COUNSELLING -->
+    <section id="book-counselling" class="card">
+      <div class="section-eyebrow">Book Counselling</div>
+      <h2>Weekend Counselling Appointments</h2>
+      <p class="muted">
+        Sessions are available on <strong>Saturdays and Sundays between 9:00 AM and 12:00 PM</strong>.
+        Submitting sends a booking notification to <strong>Hitankshi.vira@gmail.com</strong>.
+      </p>
+
+      <form id="booking-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="book-name">Full Name *</label>
+            <input id="book-name" type="text" required placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label for="book-email">Email Address *</label>
+            <input id="book-email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="book-phone">Phone Number *</label>
+            <input id="book-phone" type="tel" required placeholder="+91 98XXXXXXXX" />
+          </div>
+          <div class="field">
+            <label for="book-service">Service Needed *</label>
+            <select id="book-service" required>
+              <option value="One-to-One Career Counselling (₹2,500)">One-to-One Career Counselling (₹2,500)</option>
+              <option value="Resume Building (₹1,500)">Resume Building (₹1,500)</option>
+              <option value="Interview Preparation (₹2,000)">Interview Preparation (₹2,000)</option>
+              <option value="Test Review & Guidance">Test Review &amp; Guidance</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="book-date">Weekend Date (Sat / Sun) *</label>
+            <input id="book-date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="book-slot">Time Slot (9:00 AM – 12:00 PM) *</label>
+            <select id="book-slot" required>
+              <option value="9:00 AM – 10:00 AM">9:00 AM – 10:00 AM</option>
+              <option value="10:00 AM – 11:00 AM">10:00 AM – 11:00 AM</option>
+              <option value="11:00 AM – 12:00 PM">11:00 AM – 12:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label for="book-message">Message / Goals</label>
+          <textarea id="book-message" placeholder="Share your current class/degree/role and what you would like to cover."></textarea>
+        </div>
+
+        <label class="checkbox-row" style="margin-top:12px;">
+          <input id="book-consent" type="checkbox" required />
+          <span>I agree to my booking details being emailed to Hitankshi.vira@gmail.com to confirm my appointment.</span>
+        </label>
+
+        <div style="margin-top:16px;">
+          <button type="submit" class="btn btn-primary">Confirm Weekend Booking</button>
+        </div>
+      </form>
+
+      <div id="booking-confirmation" class="notice hidden"></div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact" class="card">
+      <div class="section-eyebrow">Contact</div>
+      <h2>Get in Touch</h2>
+      <div class="two-col">
+        <div class="service-card">
+          <h3>Email</h3>
+          <p class="muted" style="margin:0;"><a href="mailto:Hitankshi.vira@gmail.com">Hitankshi.vira@gmail.com</a></p>
+        </div>
+        <div class="service-card">
+          <h3>Phone &amp; City</h3>
+          <p class="muted" style="margin:0;">Phone: 98200 12345 • City: Mumbai, Maharashtra</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Vira Career Consultancy • <a href="#privacy" id="footerPrivacyLink">Privacy Notice</a>
+  </footer>
+
+  <!-- Privacy Modal -->
+  <div class="modal-backdrop hidden" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-card">
+      <h3 id="privacyTitle" style="margin:0 0 8px; color:var(--primary-dark);">Privacy Notice</h3>
+      <p class="muted">
+        Vira Career Consultancy collects only the details needed to deliver your career test report and schedule counselling sessions.
+      </p>
+      <ul class="muted" style="padding-left:18px; margin:0 0 16px;">
+        <li>Test answers and reports are emailed to <strong>Hitankshi.vira@gmail.com</strong> and to the test taker's email.</li>
+        <li>Counselling booking requests are emailed to <strong>Hitankshi.vira@gmail.com</strong>.</li>
+        <li>Applicants under 18 require parent or guardian name and consent before submitting the test.</li>
+      </ul>
+      <button type="button" class="btn btn-primary btn-sm" id="closePrivacyBtn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Connected Google Apps Script Web App URL (no secret keys in client code)
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpMTbPMjBKoabM-GZqmNe-Vl3-zLFz40si91YUUDRnMI9K_-x03Ltz89AAfvL0i-Mw/exec";
+
+      const SECTIONS = [
+        {
+          title: "Section 1: Realistic (Hands-On & Practical)",
+          code: "R",
+          career: "EV / Hardware Systems, Aviation Ops, or Field Engineering",
+          questions: [
+            "I enjoy fixing gadgets, tools, or everyday mechanical problems.",
+            "I prefer practical demonstrations over long theoretical lectures.",
+            "Working outdoors, in labs, or on live sites feels energizing to me.",
+            "I stay calm when following safety checks and step-by-step manuals.",
+            "I like seeing a physical or operational result at the end of the day."
+          ]
+        },
+        {
+          title: "Section 2: Investigative (Research & Analysis)",
+          code: "I",
+          career: "Data / AI Analytics, BioTech Research, or Risk & Policy Analysis",
+          questions: [
+            "I like digging into why something failed instead of just applying a quick fix.",
+            "Comparing numbers, studies, or evidence helps me make decisions.",
+            "I enjoy solving puzzles, logic problems, or technical case studies.",
+            "Reading detailed reports does not drain me when the topic matters.",
+            "I naturally ask 'how can we test if this actually works?'"
+          ]
+        },
+        {
+          title: "Section 3: Artistic (Design, Media & Expression)",
+          code: "A",
+          career: "UI/UX Product Design, Brand Storytelling, or Media Production",
+          questions: [
+            "I notice layout, visuals, tone, and clarity in apps, ads, or documents.",
+            "I like turning rough ideas into original drafts, sketches, or prototypes.",
+            "Creative freedom matters more to me than rigid templates.",
+            "I enjoy explaining complex topics through stories or visuals.",
+            "I am willing to revise my work multiple times to improve craft."
+          ]
+        },
+        {
+          title: "Section 4: Social (People, Teaching & Care)",
+          code: "S",
+          career: "Counselling Psychology, Learning & Development, or Healthcare Ops",
+          questions: [
+            "Friends often come to me for advice or a calm listening ear.",
+            "I feel genuinely fulfilled when I help someone learn a new skill.",
+            "I can read tension in a room and help people find common ground.",
+            "Teamwork and mentoring matter to me more than solo recognition.",
+            "I stay patient when explaining ideas to beginners."
+          ]
+        },
+        {
+          title: "Section 5: Enterprising (Leadership, Strategy & Persuasion)",
+          code: "E",
+          career: "Product Management, Consulting, Business Development, or Founders",
+          questions: [
+            "I naturally step up to coordinate people when a project lacks direction.",
+            "I enjoy pitching ideas, negotiating terms, or rallying a group.",
+            "Making decisions with incomplete information does not paralyze me.",
+            "I care strongly about growth, impact, and commercial outcomes.",
+            "Handling 'no' or tough questions pushes me to sharpen my argument."
+          ]
+        },
+        {
+          title: "Section 6: Conventional (Structure, Accuracy & Governance)",
+          code: "C",
+          career: "Finance / Audit, Operations Control, or Regulatory Compliance",
+          questions: [
+            "I like clean spreadsheets, clear timelines, and accurate records.",
+            "Catching small discrepancies before a deadline gives me satisfaction.",
+            "I appreciate clear rules, accountability, and predictable processes.",
+            "Organizing budgets, checklists, or handovers feels straightforward.",
+            "I can maintain high accuracy even during busy reporting cycles."
+          ]
+        }
+      ];
+
+      const SCALE_LABELS = [
+        "1 Strongly Disagree",
+        "2 Disagree",
+        "3 Neutral",
+        "4 Agree",
+        "5 Strongly Agree"
+      ];
+
+      const state = {
+        sectionIdx: 0,
+        answers: {}
+      };
+
+      // Mobile nav
+      const menuBtn = document.getElementById("menuToggle");
+      const drawer = document.getElementById("mobileDrawer");
+      menuBtn.addEventListener("click", () => {
+        const open = drawer.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+      drawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          drawer.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Privacy modal
+      const privacyModal = document.getElementById("privacyModal");
+      document.getElementById("openPrivacyBtn").addEventListener("click", () => privacyModal.classList.remove("hidden"));
+      document.getElementById("footerPrivacyLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        privacyModal.classList.remove("hidden");
+      });
+      document.getElementById("closePrivacyBtn").addEventListener("click", () => privacyModal.classList.add("hidden"));
+      privacyModal.addEventListener("click", (e) => {
+        if (e.target === privacyModal) privacyModal.classList.add("hidden");
+      });
+
+      // Under-18 guardian consent toggle
+      const ageInput = document.getElementById("test-age");
+      const guardianBox = document.getElementById("guardian-consent-box");
+      function syncGuardianBox() {
+        const age = Number(ageInput.value);
+        const isMinor = age > 0 && age < 18;
+        guardianBox.classList.toggle("hidden", !isMinor);
+      }
+      ageInput.addEventListener("input", syncGuardianBox);
+
+      // Render current section
+      function renderSection() {
+        const sec = SECTIONS[state.sectionIdx];
+        const wrap = document.getElementById("test-questions-wrap");
+        const startNum = state.sectionIdx * 5;
+
+        let html = `<h3 style="margin:0 0 12px; color:var(--primary-dark);">${sec.title}</h3>`;
+        sec.questions.forEach((qText, i) => {
+          const qIndex = startNum + i;
+          const qKey = `q_${qIndex}`;
+          const val = state.answers[qKey];
+          html += `
+            <div class="q-card" id="card-${qKey}">
+              <div class="q-top">
+                <span>${qIndex + 1}. ${qText}</span>
+                <span class="q-code">${sec.code}</span>
+              </div>
+              <div class="scale-row">
+                ${[1, 2, 3, 4, 5].map((n) => {
+                  const checked = Number(val) === n;
+                  return `
+                    <label class="scale-opt ${checked ? "selected" : ""}">
+                      <input type="radio" name="${qKey}" value="${n}" ${checked ? "checked" : ""} />
+                      <span>${n}</span>
+                      <span style="font-size:10px; font-weight:600;">${SCALE_LABELS[n - 1].split(" ").slice(1).join(" ")}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        });
+        wrap.innerHTML = html;
+
+        const answeredCount = Object.keys(state.answers).length;
+        document.getElementById("section-label").textContent = `Section ${state.sectionIdx + 1} of ${SECTIONS.length}`;
+        document.getElementById("test-progress-text").textContent = `${answeredCount} / 30 answered`;
+        document.getElementById("test-progress-fill").style.width = `${Math.round((answeredCount / 30) * 100)}%`;
+
+        document.getElementById("prevSectionBtn").disabled = state.sectionIdx === 0;
+        const isLast = state.sectionIdx === SECTIONS.length - 1;
+        document.getElementById("nextSectionBtn").classList.toggle("hidden", isLast);
+        document.getElementById("submitTestBtn").classList.toggle("hidden", !isLast);
+      }
+
+      document.getElementById("test-questions-wrap").addEventListener("change", (e) => {
+        const inp = e.target;
+        if (!inp || inp.type !== "radio") return;
+        state.answers[inp.name] = Number(inp.value);
+        const card = document.getElementById(`card-${inp.name}`);
+        if (card) card.classList.remove("missing");
+        renderSection();
+      });
+
+      function validateCurrentSection() {
+        const startNum = state.sectionIdx * 5;
+        let ok = true;
+        for (let i = 0; i < 5; i++) {
+          const qKey = `q_${startNum + i}`;
+          const card = document.getElementById(`card-${qKey}`);
+          if (!state.answers[qKey]) {
+            ok = false;
+            if (card) card.classList.add("missing");
+          }
+        }
+        return ok;
+      }
+
+      document.getElementById("prevSectionBtn").addEventListener("click", () => {
+        if (state.sectionIdx > 0) {
+          state.sectionIdx--;
+          renderSection();
+        }
+      });
+
+      document.getElementById("nextSectionBtn").addEventListener("click", () => {
+        if (!validateCurrentSection()) {
+          showTestStatus("Please answer all 5 questions in this section before continuing.", "warn");
+          return;
+        }
+        hideTestStatus();
+        if (state.sectionIdx < SECTIONS.length - 1) {
+          state.sectionIdx++;
+          renderSection();
+        }
+      });
+
+      function showTestStatus(msg, type) {
+        const el = document.getElementById("test-status");
+        el.className = `notice notice-${type === "ok" ? "ok" : "warn"}`;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      }
+      function hideTestStatus() {
+        document.getElementById("test-status").classList.add("hidden");
+      }
+
+      async function postToScript(payload) {
+        if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+          return { sent: false, reason: "missing_url" };
+        }
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+        return { sent: true };
+      }
+
+      document.getElementById("submitTestBtn").addEventListener("click", async () => {
+        const name = document.getElementById("test-name").value.trim();
+        const email = document.getElementById("test-email").value.trim();
+        const phone = document.getElementById("test-phone").value.trim();
+        const age = Number(document.getElementById("test-age").value);
+        const education = document.getElementById("test-education").value.trim();
+        const consent = document.getElementById("test-consent").checked;
+
+        if (!name || !email || !phone || !age || !education) {
+          showTestStatus("Please fill in your name, email, phone, age, and education details.", "warn");
+          return;
+        }
+        if (age < 18) {
+          const gName = document.getElementById("guardian-name").value.trim();
+          const gAgree = document.getElementById("guardian-agree").checked;
+          if (!gName || !gAgree) {
+            showTestStatus("Parent or guardian name and consent are required for applicants under 18.", "warn");
+            return;
+          }
+        }
+        if (Object.keys(state.answers).length < 30) {
+          showTestStatus("Please answer all 30 questions before submitting.", "warn");
+          return;
+        }
+        if (!consent) {
+          showTestStatus("Please tick the privacy consent checkbox so your report can be emailed.", "warn");
+          return;
+        }
+
+        const scores = SECTIONS.map((sec, sIdx) => {
+          let sum = 0;
+          for (let i = 0; i < 5; i++) sum += Number(state.answers[`q_${sIdx * 5 + i}`] || 0);
+          return { code: sec.code, title: sec.title, score: sum, career: sec.career };
+        });
+        const ranked = scores.slice().sort((a, b) => b.score - a.score);
+        const topCode = ranked.slice(0, 3).map((x) => x.code).join("");
+        const strengths = ranked.slice(0, 2);
+        const suggestedCareers = ranked.slice(0, 3).map((x) => x.career);
+
+        const reportEl = document.getElementById("test-report");
+        reportEl.innerHTML = `
+          <div class="card" style="background:var(--surface-soft); margin:0;">
+            <h3 style="margin:0 0 4px; color:var(--primary-dark);">Your Vira Career Report — Holland Code: ${topCode}</h3>
+            <p class="muted" style="margin:0 0 12px;">Prepared for <strong>${name}</strong> (${education}, Age ${age})</p>
+            <div class="score-grid">
+              ${scores.map((s) => `
+                <div class="score-tile">
+                  <div style="font-weight:800; color:var(--primary-dark);">${s.code}</div>
+                  <div class="num">${s.score} / 25</div>
+                </div>
+              `).join("")}
+            </div>
+            <p style="margin:12px 0 6px;"><strong>Top Strengths:</strong> ${strengths.map((s) => s.title.split(":")[0]).join(" &amp; ")}</p>
+            <div class="career-list">
+              ${ranked.slice(0, 3).map((c) => `
+                <div class="career-item">
+                  <strong>${c.career}</strong>
+                  <div class="muted" style="font-size:13px; margin-top:4px;">Match score: ${c.score}/25 (${c.code})</div>
+                </div>
+              `).join("")}
+            </div>
+            <p style="margin:14px 0 0; font-size:13.5px;">
+              <strong>Next Steps:</strong> Book a weekend one-to-one session with Hitankshi Vira or pick one role above and build a small 2-week proof project.
+            </p>
+          </div>
+        `;
+        reportEl.classList.remove("hidden");
+
+        const payload = {
+          type: "career_test",
+          user: {
+            name, email, phone, age, education,
+            guardianName: age < 18 ? document.getElementById("guardian-name").value.trim() : "",
+            guardianEmail: age < 18 ? document.getElementById("guardian-email").value.trim() : ""
+          },
+          topCode,
+          scores,
+          suggestedCareers
+        };
+
+        try {
+          const res = await postToScript(payload);
+          if (res.sent) {
+            showTestStatus(`Report generated and dispatched to Hitankshi.vira@gmail.com and ${email}.`, "ok");
+          } else {
+            showTestStatus("Report generated on screen. Add your Google Apps Script Web App URL to enable automatic emails.", "warn");
+          }
+        } catch (err) {
+          showTestStatus("Report generated on screen, but email delivery could not be confirmed. Please check your Apps Script deployment.", "warn");
+        }
+      });
+
+      // Weekend booking validation (Saturday=6, Sunday=0)
+      const dateInput = document.getElementById("book-date");
+      const todayIso = new Date().toISOString().split("T")[0];
+      dateInput.min = todayIso;
+
+      document.getElementById("booking-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("book-name").value.trim();
+        const email = document.getElementById("book-email").value.trim();
+        const phone = document.getElementById("book-phone").value.trim();
+        const service = document.getElementById("book-service").value;
+        const dateVal = dateInput.value;
+        const timeSlot = document.getElementById("book-slot").value;
+        const message = document.getElementById("book-message").value.trim();
+        const consent = document.getElementById("book-consent").checked;
+
+        const confEl = document.getElementById("booking-confirmation");
+        if (!dateVal) {
+          confEl.className = "notice notice-warn";
+          confEl.textContent = "Please choose a weekend date (Saturday or Sunday).";
+          confEl.classList.remove("hidden");
+          return;
+        }
+        const day = new Date(dateVal + "T00:00:00").getDay();
+        if (day !== 0 && day !== 6) {
+          confEl.className = "notice notice-warn";
+          confEl.textContent = "Counselling slots are available only on Saturdays and Sundays (9:00 AM – 12:00 PM).";
+          confEl.classList.remove("hidden");
+          return;
+        }
+        if (!consent) {
+          confEl.className = "notice notice-warn";
+          confEl.textContent = "Please confirm consent so your booking can be emailed to Hitankshi.vira@gmail.com.";
+          confEl.classList.remove("hidden");
+          return;
+        }
+
+        const payload = {
+          type: "counselling_booking",
+          name, email, phone, service, date: dateVal, timeSlot, message
+        };
+
+        try {
+          await postToScript(payload);
+          confEl.className = "notice notice-ok";
+          confEl.innerHTML = `
+            <strong>Booking Request Confirmed!</strong><br/>
+            ${service} on <strong>${dateVal}</strong> (${timeSlot}) for <strong>${name}</strong>.
+            A notification has been sent to <strong>Hitankshi.vira@gmail.com</strong>.
+          `;
+        } catch (err) {
+          confEl.className = "notice notice-warn";
+          confEl.textContent = "Booking recorded on screen, but email delivery failed. Verify your Apps Script Web App access is set to Anyone.";
+        }
+        confEl.classList.remove("hidden");
+      });
+
+      renderSection();
+    })();
+  </script>
+</body>
+</html>
